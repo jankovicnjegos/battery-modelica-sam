@@ -39,6 +39,21 @@ Optional: `python python/compare.py` writes `results/soc.png`.
 - SAM reference: finite SOC trajectory; non-negative charge/discharge energy; nonzero NPV.
 - See `tests/` for assertions.
 
+## Battery model
+
+```mermaid
+flowchart LR
+    Pset[P_set (W)] --> Lim[Power limit]
+    Lim --> Eff[Efficiency]
+    Eff --> Int[Integrate energy]
+    Int --> SOC[SoC]
+    SOC --> Window[SoC window clamp]
+    Window --> Pout[P_batt (W)]
+    SOC --> Eout[E_charged / E_discharged]
+```
+
+Energy balance: `dE/dt = P_set * eta` (charge) or `P_set / eta` (discharge), with `SoC = E / capacity`. SoC clamped to `[SOC_min, SOC_max]`; power clamped to max charge/discharge.
+
 ## Limitations
 
 - SAM uses simplified cell model; Modelica model uses energy-balance battery.
