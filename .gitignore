@@ -4,3 +4,11 @@ results/*.png
 __pycache__/
 *.pyc
 
+
+*.fmu
+*.fmutmp/
+180.fmutmp/
+results/*
+!results/.gitkeep
+index.html
+*_info.json

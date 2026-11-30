@@ -1,0 +1,4 @@
+loadFile("modelica/BatteryLib/package.mo");
+getErrorString();
+buildModelFMU(BatteryLib.Examples.PVBatteryGrid, version="2.0", fmuType="me", fileNamePrefix="PVBatteryGrid");
+getErrorString();
