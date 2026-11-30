@@ -4,3 +4,5 @@ checkModel(BatteryLib.Tests.TestBatterySimple);
 getErrorString();
 checkModel(BatteryLib.Tests.TestControllers);
 getErrorString();
+checkModel(BatteryLib.Tests.TestExamples);
+getErrorString();
