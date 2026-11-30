@@ -2,3 +2,5 @@ loadFile("modelica/BatteryLib/package.mo");
 getErrorString();
 checkModel(BatteryLib.Tests.TestBatterySimple);
 getErrorString();
+checkModel(BatteryLib.Tests.TestControllers);
+getErrorString();
