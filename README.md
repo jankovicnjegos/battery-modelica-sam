@@ -2,6 +2,26 @@
 
 Modelica battery library with FMU export and SAM cross-check.
 
+## About
+
+A small, reusable Modelica battery library plus a Python workflow that (1) simulates it, (2) runs the same case in NREL SAM through PySAM, and (3) reports where the two differ and why. Built as a portfolio project mirroring "extend a Modelica battery model + Python/PySAM finance workflow and verify against SAM reference outputs".
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[profiles.py\nseeded 8760h load/PV/price] --> B[Modelica BatteryLib]
+    B --> C[build_fmu.mos]
+    C --> D[FMU]
+    D --> E[run_fmu.py\nfmpy]
+    E --> F[compare.py]
+    B --> G[OpenModelica sim]
+    G --> F
+    H[PySAM BatteryStateful] --> F
+    I[PySAM Cashloan + Utilityrate5] --> F
+    F --> J[results/\nCSV + plots]
+```
+
 ## Reproduce (3 commands)
 
 ```bash
