@@ -10,7 +10,7 @@ A small, reusable Modelica battery library plus a Python workflow that (1) simul
 
 ```mermaid
 flowchart LR
-    A[profiles.py\nseeded 8760h load/PV/price] --> B[Modelica BatteryLib]
+    A[profiles.py<br/>seeded 8760h load/PV/price] --> B[Modelica BatteryLib]
     B --> C[build_fmu.mos]
     C --> D[FMU]
     D --> E[run_fmu.py\nfmpy]
