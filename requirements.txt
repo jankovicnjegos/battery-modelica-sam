@@ -1,0 +1,7 @@
+fmpy
+NREL-PySAM
+OMPython
+numpy
+pandas
+matplotlib
+pytest

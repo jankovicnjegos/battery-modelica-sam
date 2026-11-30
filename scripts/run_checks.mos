@@ -1,0 +1,2 @@
+loadFile("modelica/BatteryLib/package.mo");
+getErrorString();
